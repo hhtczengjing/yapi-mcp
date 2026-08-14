@@ -1,0 +1,61 @@
+{
+  "name": "@zengjing/yapi-mcp",
+  "version": "1.0.0",
+  "description": "YApi MCP server for querying and managing API documentation",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "yapi-mcp": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "dev": "ts-node src/index.ts",
+    "start": "node dist/index.js",
+    "lint": "tsc --noEmit",
+    "test": "echo \"No tests yet\" && exit 0",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "yapi",
+    "api",
+    "documentation",
+    "interface",
+    "model-context-protocol",
+    "claude"
+  ],
+  "author": "zengjing",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hhtczengjing/yapi-mcp"
+  },
+  "homepage": "https://github.com/hhtczengjing/yapi-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/hhtczengjing/yapi-mcp/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "axios": "^1.7.0",
+    "dotenv": "^16.4.0",
+    "yaml": "^2.4.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.3.0"
+  }
+}

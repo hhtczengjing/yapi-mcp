@@ -1,0 +1,27 @@
+# YApi MCP 配置文件示例 (YAML 格式)
+# 复制此文件为 .yapienv 并填入实际配置
+# .yapienv 会被 .gitignore 忽略，不会提交到仓库
+#
+# 支持两种配置位置：
+# 1. 项目级：./yapienv（优先级高，仅当前项目使用）
+# 2. 全局级：~/.yapienv（优先级低，所有项目共享）
+
+# YApi 实例的基础 URL
+YAPI_BASE_URL: https://yapi.your-domain.com
+
+# YApi 认证令牌
+# YAML 格式：使用数组形式，每个元素是 projectId:token
+YAPI_TOKEN:
+  - projectId1:token1
+  - projectId2:token2
+  - projectId3:token3
+
+# 请求超时时间（毫秒，可选，默认 30000）
+# YAPI_TIMEOUT: 30000
+
+# 日志级别（可选，默认 warn）
+# 可选值: trace, debug, info, warn, error
+# YAPI_LOG_LEVEL: warn
+
+# 缓存过期时间（秒，可选，默认 0=不缓存）
+# YAPI_CACHE_TTL: 0

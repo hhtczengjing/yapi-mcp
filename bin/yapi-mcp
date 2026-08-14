@@ -1,0 +1,85 @@
+#!/usr/bin/env node
+
+// Handle --help directly without starting the server
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  console.log(`
+YApi MCP Server
+
+使用方式：
+  yapi-mcp [OPTIONS]
+
+选项：
+  --stdio                     使用标准输入/输出（MCP 默认）
+  --yapi-base-url=<URL>       YApi 实例 URL（优先级第 1）
+  --yapi-token=<TOKEN>        YApi 认证令牌
+  --yapi-timeout=<MS>         请求超时时间（毫秒，默认 30000）
+  --yapi-log-level=<LEVEL>    日志级别 (trace/debug/info/warn/error，默认 warn)
+  --yapi-cache-ttl=<SEC>      缓存过期时间（秒，默认 0=不缓存）
+  --debug                     打印配置来源信息
+  --help, -h                  显示此帮助信息
+
+配置优先级（从高到低）：
+  1. 命令行参数 (--yapi-base-url=..., --yapi-token=...)
+  2. 项目级 .yapienv 文件 (YAML 格式，当前目录)
+  3. 全局 ~/.yapienv 文件 (YAML 格式，用户主目录)
+  4. 环境变量 (YAPI_BASE_URL, YAPI_TOKEN)
+  5. .env 文件 (备用)
+
+示例 1：命令行配置
+  yapi-mcp --stdio \\
+    --yapi-base-url=https://yapi.example.com \\
+    --yapi-token=projectId1:token1,projectId2:token2
+
+示例 2：项目级配置文件（推荐）
+  cp .yapienv.example .yapienv
+  # 编辑 .yapienv（YAML 格式），填入配置
+  yapi-mcp --stdio
+
+示例 3：全局配置文件
+  cp .yapienv.example ~/.yapienv
+  # 编辑 ~/.yapienv（YAML 格式），填入配置
+  # 所有项目都可以共享此配置
+  yapi-mcp --stdio
+
+示例 4：环境变量配置
+  export YAPI_BASE_URL=https://yapi.example.com
+  export YAPI_TOKEN=projectId1:token1,projectId2:token2
+  yapi-mcp --stdio
+
+Claude Code 集成：
+  ~/.claude/settings.json:
+    {
+      "mcpServers": {
+        "yapi": {
+          "command": "yapi-mcp",
+          "args": [
+            "--stdio",
+            "--yapi-base-url=https://yapi.example.com",
+            "--yapi-token=<YOUR_TOKEN>"
+          ]
+        }
+      }
+    }
+
+获取 Token：
+  1. 登录 YApi
+  2. 右上角个人资料 → Settings
+  3. Authentication 部分生成或复制 Token
+  `);
+  process.exit(0);
+}
+
+import { spawn } from 'child_process';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const distPath = join(__dirname, '..', 'dist', 'index.js');
+
+const child = spawn('node', [distPath, ...process.argv.slice(2)], {
+  stdio: 'inherit',
+  shell: false,
+});
+
+process.exitCode = child.exitCode || 0;
